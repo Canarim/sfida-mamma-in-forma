@@ -304,18 +304,22 @@ var PRICE_NOW = "24,90";
     }, 3200);
   });
 
-  (function gruppo() {
+  (function periodo() {
     var MESI = ["GENNAIO", "FEBBRAIO", "MARZO", "APRILE", "MAGGIO", "GIUGNO", "LUGLIO", "AGOSTO", "SETTEMBRE", "OTTOBRE", "NOVEMBRE", "DICEMBRE"];
-    var ini = new Date();
-    ini.setHours(12, 0, 0, 0);
-    ini.setDate(ini.getDate() + 2);
-    if (ini.getDay() === 6) ini.setDate(ini.getDate() + 2);
-    else if (ini.getDay() === 0) ini.setDate(ini.getDate() + 1);
-    var fim = new Date(ini);
-    fim.setDate(fim.getDate() + 6);
-    var txt = ini.getMonth() === fim.getMonth()
-      ? "DAL " + ini.getDate() + " AL " + fim.getDate() + " " + MESI[fim.getMonth()]
-      : "DAL " + ini.getDate() + " " + MESI[ini.getMonth()] + " AL " + fim.getDate() + " " + MESI[fim.getMonth()];
+    function formatPeriodo(now) {
+      var today = new Date(now.getTime());
+      today.setHours(12, 0, 0, 0);
+      var daysFromMonday = (today.getDay() + 6) % 7;
+      var ini = new Date(today);
+      ini.setDate(today.getDate() - daysFromMonday);
+      var fim = new Date(ini);
+      fim.setDate(ini.getDate() + 6);
+      if (ini.getMonth() === fim.getMonth()) {
+        return "DAL " + ini.getDate() + " AL " + fim.getDate() + " " + MESI[fim.getMonth()];
+      }
+      return "DAL " + ini.getDate() + " " + MESI[ini.getMonth()] + " AL " + fim.getDate() + " " + MESI[fim.getMonth()];
+    }
+    var txt = formatPeriodo(new Date());
     document.querySelectorAll("[data-grupo]").forEach(function (el) {
       el.textContent = txt;
     });
