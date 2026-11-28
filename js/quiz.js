@@ -1,6 +1,6 @@
 /* Sfida Mamma in Forma — configurazione
-   Link Hotmart (rascunho: erro 005 até finalizar o produto).
-   PRICE_ANCHOR è il prezzo barrato (segnaposto). PRICE_NOW è il prezzo mostrato. */
+   Link Hotmart (in bozza: errore 005 finché il prodotto non è finalizzato).
+   PRICE_ANCHOR è il prezzo barrato. PRICE_NOW è il prezzo mostrato. */
 var CHECKOUT_URL = "https://pay.hotmart.com/C108705119K?off=f0boynso&checkoutMode=10";
 var PRICE_ANCHOR = "49,00";
 var PRICE_NOW = "24,90";
