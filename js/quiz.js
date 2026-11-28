@@ -76,12 +76,26 @@ var PRICE_NOW = "24,90";
     });
   }
 
+  function track(event, params) {
+    if (typeof fbq !== "function") return;
+    if (params) fbq("track", event, params);
+    else fbq("track", event);
+  }
+
   document.querySelectorAll("[data-checkout]").forEach(function (a) {
     a.addEventListener("click", function (e) {
       e.preventDefault();
       tap();
       if (!CHECKOUT_URL) return;
-      window.location.href = checkoutUrl();
+      var href = checkoutUrl();
+      var went = false;
+      function go() {
+        if (went) return;
+        went = true;
+        window.location.href = href;
+      }
+      track("InitiateCheckout", { value: 24.90, currency: "EUR" });
+      setTimeout(go, typeof fbq === "function" ? 300 : 0);
     });
   });
 
@@ -122,6 +136,7 @@ var PRICE_NOW = "24,90";
     }
     backBtn.classList.toggle("hidden", i === 0 || step.hasAttribute("data-loading"));
     refreshCheckoutLinks();
+    if (stepId(step) === 13) track("ViewContent");
     if (!fromHistory) history.pushState({ stepId: stepId(step) }, "", urlFor(step));
   }
 
