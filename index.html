@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fcf8fa">
+<title>Sfida Mamma in Forma – 28 Giorni</title>
+<meta name="description" content="Test gratuito per mamme: un allenamento sicuro, 10 minuti al giorno, per 28 giorni. Obiettivo: pancia più soda e sgonfia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b5179e"/>
+      <stop offset="1" stop-color="#f06aa8"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div class="app">
+  <div class="topbar">
+    <button class="back hidden" id="back" type="button" aria-label="Indietro">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div class="progress" id="progressTrack" role="progressbar" aria-valuemin="1" aria-valuemax="14" aria-valuenow="1" aria-label="Avanzamento del test">
+      <div class="progress-bar" id="progress"></div>
+    </div>
+  </div>
+
+  <div class="steps" id="steps">
+
+    <section class="step" data-step="1" data-name="Inizio">
+      <div class="step-inner">
+        <div class="img w53 square"><img src="assets/img/giulia-capa.jpg" alt="Giulia" fetchpriority="high"></div>
+        <div class="space-1"></div>
+        <div>
+          <div class="content intro center">
+            <span class="pill">Per iniziare, raccontaci:</span>
+            <h2 class="center">Quanto tempo è passato dal tuo ultimo parto?</h2>
+          </div>
+          <div class="options cols-2" data-type="single" data-name="tempo_parto">
+            <button class="opt featured" type="button"><div class="opt-body"><span class="radio"></span><span class="opt-label">Meno di 1 anno</span></div></button>
+            <button class="opt featured" type="button"><div class="opt-body"><span class="radio"></span><span class="opt-label">Da 1 a 5 anni</span></div></button>
+            <button class="opt featured" type="button"><div class="opt-body"><span class="radio"></span><span class="opt-label">Da 5 a 10 anni</span></div></button>
+            <button class="opt featured" type="button"><div class="opt-body"><span class="radio"></span><span class="opt-label">Più di 10 anni</span></div></button>
+          </div>
+        </div>
+        <div class="alert light" style="margin-top:6px"><p class="center small"><strong>Rispondi al test: alla fine ricevi un riepilogo gratuito, su misura per la tua situazione.</strong></p></div>
+        <div class="meta"><img class="emoji" src="assets/img/emoji/cronometro.webp" alt=""> TEMPO STIMATO: <strong>49 SECONDI</strong></div>
+      </div>
+    </section>
+
+    <section class="step" data-step="2" data-name="Tipo di pancia">
+      <div class="step-inner">
+        <div>
+          <div class="content intro"><h2 class="center">Che tipo di pancia somiglia di più alla tua, oggi?</h2></div>
+          <div class="options cols-2" data-type="single" data-name="tipo_pancia">
+            <button class="opt" type="button"><div class="opt-img"><img src="assets/img/barriga-caida.jpg" alt="Pancia cadente, profilo laterale"></div><div class="opt-body"><span class="radio"></span><span class="opt-label">Pancia cadente / a grembiule</span></div></button>
+            <button class="opt" type="button"><div class="opt-img"><img src="assets/img/barriga-estufada.jpg" alt="Pancia gonfia, di fronte"></div><div class="opt-body"><span class="radio"></span><span class="opt-label">Pancia gonfia</span></div></button>
+            <button class="opt" type="button"><div class="opt-img"><img src="assets/img/barriga-pochete.jpg" alt="Pancia a rotolino sopra la vita"></div><div class="opt-body"><span class="radio"></span><span class="opt-label">Pancia a rotolino</span></div></button>
+            <button class="opt" type="button"><div class="opt-img"><img src="assets/img/barriga-estomago-alto.jpg" alt="Pancia alta, sotto il seno"></div><div class="opt-body"><span class="radio"></span><span class="opt-label">Pancia alta</span></div></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" data-step="3" data-name="Rilassamento">
+      <div class="step-inner">
+        <div>
+          <div class="content intro"><h2 class="center">Guardando la pancia, quanto è rilassata la pelle?</h2></div>
+          <div class="options" data-type="single" data-icon="letter" data-name="rilassamento">
+            <button class="opt" type="button"><div class="opt-body"><span class="opt-label"><strong>POCA</strong> (quasi non si nota e non mi dà fastidio)</span></div></button>
+            <button class="opt" type="button"><div class="opt-body"><span class="opt-label"><strong>MEDIA</strong> (si vede, ma non è eccessiva)</span></div></button>
+            <button class="opt" type="button"><div class="opt-body"><span class="opt-label"><strong>TANTA</strong> (è molto evidente e mi dà fastidio)</span></div></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" data-step="4" data-name="Profilo">
+      <div class="step-inner">
+        <div>
+          <div class="content intro"><h2 class="center">Con quale delle due ti riconosci di più?</h2></div>
+          <div class="options cols-2" data-type="single" data-name="profilo">
+            <button class="opt" type="button"><div class="opt-img"><img src="assets/img/mae-magra-barriga.jpg" alt="Mamma con la pancia del post parto, profilo"></div><div class="opt-body"><span class="radio"></span><span class="opt-label">Sono tornata al mio peso, ma la pancia del post parto è ancora lì</span></div></button>
+            <button class="opt" type="button"><div class="opt-img"><img src="assets/img/mae-sobrepeso.jpg" alt="Mamma che vuole lavorare anche sul peso"></div><div class="opt-body"><span class="radio"></span><span class="opt-label">Oltre alla pancia, voglio anche perdere peso</span></div></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" data-step="5" data-name="Chili">
+      <div class="step-inner">
+        <div>
+          <div class="content intro"><h2 class="center">Quanti chili pensi di voler perdere?</h2></div>
+          <div class="options" data-type="single" data-icon="letter" data-name="chili">
+            <button class="opt" type="button"><div class="opt-body"><span class="opt-label">Non devo perdere peso</span></div></button>
+            <button class="opt" type="button"><div class="opt-body"><span class="opt-label">Da 1 a 5 kg</span></div></button>
+            <button class="opt" type="button"><div class="opt-body"><span class="opt-label">Da 6 a 10 kg</span></div></button>
+            <button class="opt" type="button"><div class="opt-body"><span class="opt-label">Da 11 a 20 kg</span></div></button>
+            <button class="opt" type="button"><div class="opt-body"><span class="opt-label">Più di 21 kg</span></div></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" data-step="6" data-name="Analisi risposte" data-loading data-seconds="2">
+      <div class="step-inner">
+        <div class="loader">
+          <div class="ring" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="54" fill="none" stroke-width="10"/><circle class="bar" cx="60" cy="60" r="54" fill="none" stroke-width="10"/></svg>
+            <span class="loading-pct">0%</span>
+          </div>
+          <p class="loading-title">Analisi in corso</p>
+          <p class="loading-desc">Stiamo analizzando le tue risposte…</p>
+          <div class="typing" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step long" data-step="7" data-name="Prove">
+      <div class="step-inner">
+        <div class="content">
+          <h1 class="center">Il tuo obiettivo è più vicino di quanto pensi.</h1>
+          <p class="center">Abbiamo già accompagnato più di <strong>50.000 mamme</strong>, con giornate vere e piene, a vedere cambiamenti come questi.</p>
+        </div>
+        <div>
+          <div class="carousel">
+            <div class="slide"><img src="assets/img/antes-depois-1.webp" alt="Prima e dopo, pancia di una mamma"><p>Vedi altri risultati <img class="emoji" src="assets/img/emoji/seta.webp" alt=""></p></div>
+            <div class="slide"><img src="assets/img/antes-depois-2.webp" alt="Prima e dopo, pancia di una mamma"><p>Vedi altri risultati <img class="emoji" src="assets/img/emoji/seta.webp" alt=""></p></div>
+            <div class="slide"><img src="assets/img/antes-depois-3.webp" alt="Prima e dopo, pancia di una mamma"><p>Vedi altri risultati <img class="emoji" src="assets/img/emoji/seta.webp" alt=""></p></div>
+            <div class="slide"><img src="assets/img/antes-depois-4.webp" alt="Prima e dopo, pancia di una mamma"><p>Vedi altri risultati <img class="emoji" src="assets/img/emoji/seta.webp" alt=""></p></div>
+            <div class="slide"><img src="assets/img/antes-depois-5.webp" alt="Prima e dopo, pancia di una mamma"><p>Vedi altri risultati <img class="emoji" src="assets/img/emoji/seta.webp" alt=""></p></div>
+            <div class="slide"><img src="assets/img/antes-depois-6.webp" alt="Prima e dopo, pancia di una mamma"><p>Vedi altri risultati <img class="emoji" src="assets/img/emoji/seta.webp" alt=""></p></div>
+            <div class="slide"><img src="assets/img/antes-depois-7.webp" alt="Prima e dopo, pancia di una mamma"><p>Vedi altri risultati <img class="emoji" src="assets/img/emoji/seta.webp" alt=""></p></div>
+            <div class="slide"><img src="assets/img/antes-depois-8.webp" alt="Prima e dopo, pancia di una mamma"><p>Vedi altri risultati <img class="emoji" src="assets/img/emoji/seta.webp" alt=""></p></div>
+            <div class="slide"><img src="assets/img/antes-depois-9.webp" alt="Prima e dopo, pancia di una mamma"><p><img class="emoji" src="assets/img/emoji/estrela.webp" alt=""></p></div>
+          </div>
+          <div class="dots"></div>
+        </div>
+        <div style="margin-top:14px"><button class="btn" type="button" data-next>CONTINUA IL TEST GRATUITO <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        <div class="content"><p class="center small" style="margin-top:8px">Nel passaggio successivo vedi che cosa sta tenendo ferma la pancia rimasta dopo la gravidanza.</p></div>
+      </div>
+    </section>
+
+    <section class="step" data-step="8" data-name="Segnali 1">
+      <div class="step-inner">
+        <div>
+          <div class="content intro"><h2 class="center">Ti capita qualcuno di questi segnali?</h2></div>
+          <div class="options" data-type="multi" data-icon="emoji" data-name="segnali_1">
+            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/gota.webp" alt=""></span><span class="opt-label">Piccole perdite quando tossisci, ridi o salti</span></div></button>
+            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/cama.webp" alt=""></span><span class="opt-label">Fastidio durante i rapporti</span></div></button>
+            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/dor.webp" alt=""></span><span class="opt-label">Mal di schiena</span></div></button>
+            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/bateria.webp" alt=""></span><span class="opt-label">Poca energia e stanchezza nella giornata</span></div></button>
+            <button class="opt" type="button" data-none><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/nenhum.webp" alt=""></span><span class="opt-label">Nessuno di questi</span></div></button>
+          </div>
+        </div>
+        <div style="margin-top:10px"><button class="btn" type="button" data-next>Continua <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      </div>
+    </section>
+
+    <section class="step" data-step="9" data-name="Segnali 2">
+      <div class="step-inner">
+        <div>
+          <div class="content intro"><h2 class="center">Sulla pancia e sulla tua giornata, che cosa noti?</h2></div>
+          <div class="options" data-type="multi" data-icon="emoji" data-name="segnali_2">
+            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/tonto.webp" alt=""></span><span class="opt-label">Senso di addome debole o poco stabile</span></div></button>
+            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/vaso.webp" alt=""></span><span class="opt-label">Stitichezza o fatica ad andare in bagno</span></div></button>
+            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/jeans.webp" alt=""></span><span class="opt-label">Pancia gonfia che si segna sui vestiti</span></div></button>
+            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/lua.webp" alt=""></span><span class="opt-label">Gonfiore che peggiora a fine giornata</span></div></button>
+            <button class="opt" type="button" data-none><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/nenhum.webp" alt=""></span><span class="opt-label">Nessuno di questi</span></div></button>
+          </div>
+        </div>
+        <div style="margin-top:10px"><button class="btn" type="button" data-next>Continua <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      </div>
+    </section>
+
+    <section class="step" data-step="10" data-name="Hai già provato">
+      <div class="step-inner">
+        <div>
+          <div class="content intro"><h2 class="center">Hai già provato a lavorare sulla pancia dopo la gravidanza?</h2></div>
+          <div class="options cols-2" data-type="single" data-name="gia_provato">
+            <button class="opt center-label" type="button"><div class="opt-body"><span class="opt-label"><img class="emoji lg" src="assets/img/emoji/check.webp" alt=""> Sì</span></div></button>
+            <button class="opt center-label" type="button"><div class="opt-body"><span class="opt-label"><img class="emoji lg" src="assets/img/emoji/proibido.webp" alt=""> No</span></div></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" data-step="11" data-name="Ostacoli">
+      <div class="step-inner">
+        <div>
+          <div class="content intro"><h2 class="center">Che cosa ha ostacolato di più il risultato, o ti ha tenuto ferma?</h2></div>
+          <div class="options" data-type="multi" data-icon="emoji" data-name="ostacoli">
+            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/relogio.webp" alt=""></span><span class="opt-label">Il tempo: giornate troppo piene</span></div></button>
+            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/sono.webp" alt=""></span><span class="opt-label">La stanchezza: non mi resta energia</span></div></button>
+            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/pensando.webp" alt=""></span><span class="opt-label">Non sapere che cosa è sicuro sul corpo di una mamma (paura di peggiorare)</span></div></button>
+            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/biscoito.webp" alt=""></span><span class="opt-label">Ansia, fame nervosa, spiluccare</span></div></button>
+            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/triste.webp" alt=""></span><span class="opt-label">Poco sostegno: ho mollato</span></div></button>
+            <button class="opt" type="button" data-none><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/nenhum.webp" alt=""></span><span class="opt-label">Nessuno di questi</span></div></button>
+          </div>
+        </div>
+        <div style="margin-top:10px"><button class="btn" type="button" data-next>Continua <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      </div>
+    </section>
+
+    <section class="step" data-step="12" data-name="Analisi riepilogo" data-loading data-seconds="3">
+      <div class="step-inner">
+        <div class="loader">
+          <div class="ring" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="54" fill="none" stroke-width="10"/><circle class="bar" cx="60" cy="60" r="54" fill="none" stroke-width="10"/></svg>
+            <span class="loading-pct">0%</span>
+          </div>
+          <p class="loading-title">Analisi in corso</p>
+          <p class="loading-desc">In base alle tue risposte stiamo preparando il riepilogo…</p>
+          <div class="typing" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step long" data-step="13" data-name="Riepilogo">
+      <div class="step-inner">
+        <div class="alert danger"><p class="center"><img class="emoji" src="assets/img/emoji/alerta.webp" alt=""> <strong>PROBLEMA TROVATO</strong> <img class="emoji" src="assets/img/emoji/alerta.webp" alt=""></p></div>
+        <div class="img" style="margin-top:6px"><img src="assets/img/diagnostico.jpg" alt="Cambiamenti che la gravidanza può lasciare sul corpo"></div>
+        <div class="content" style="margin-top:14px">
+          <h2>LA DIFFICOLTÀ A SGONFIARE LA PANCIA</h2>
+          <p>Quello che hai raccontato nel test va spesso insieme a cambiamenti che la gravidanza lascia sul corpo, e che non spariscono da soli.</p>
+        </div>
+        <div class="alert warning" style="margin:12px 0">
+          <p><img class="emoji" src="assets/img/emoji/check.webp" alt=""> Addome che resta morbido, anche quando il peso cambia</p>
+          <p><img class="emoji" src="assets/img/emoji/check.webp" alt=""> Senso di poca tenuta al centro della pancia</p>
+          <p><img class="emoji" src="assets/img/emoji/check.webp" alt=""> Postura che si è adattata alla gravidanza</p>
+          <p><img class="emoji" src="assets/img/emoji/check.webp" alt=""> Gonfiore che si concentra sulla pancia</p>
+        </div>
+        <div class="content" style="margin-top:12px"><p>Questi cambiamenti non si sistemano da soli: è come se il corpo <strong>avesse tenuto l’abitudine della gravidanza</strong>, anche anni dopo la nascita dei figli.</p></div>
+        <div class="content" style="margin:26px 0 12px"><p class="center"><strong style="color:#e11d48">MA STAI TRANQUILLA: SI PUÒ LAVORARCI</strong> <img class="emoji lg" src="assets/img/emoji/dedo-baixo.webp" alt=""></p></div>
+        <div><button class="btn" type="button" data-next>VEDI LA MIA SOLUZIONE <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      </div>
+    </section>
+
+    <section class="step long" data-step="15" data-name="Soluzione">
+      <div class="step-inner">
+        <div class="content">
+          <p class="center"><span class="pill">Sfida Mamma in Forma – 28 Giorni</span></p>
+          <h1 class="center" style="margin-top:14px">ECCO COME AVERE UNA <span class="mark">PANCIA PIÙ SODA E SGONFIA</span></h1>
+          <p class="claim">Allenamento sicuro per mamme, 10 minuti al giorno.</p>
+          <p class="center" style="margin-top:1rem">La <strong>Sfida Mamma in Forma – 28 Giorni</strong> è un percorso solo per mamme. Gli allenamenti sono pensati per chi ha avuto figli, con parto naturale o cesareo, e la pancia non è più tornata com’era. Un video al giorno, circa 10 minuti, per 28 giorni, a casa tua.</p>
+        </div>
+        <div class="space-2"></div>
+        <div class="content"><h2 class="center"><img class="emoji" src="assets/img/emoji/estrela.webp" alt=""> <span class="mark">RISULTATI DELLE MAMME CHE HANNO FATTO LA SFIDA</span></h2></div>
+        <div class="results" style="margin-top:10px">
+          <img src="assets/img/antes-depois-1.webp" alt="Prima e dopo, pancia di una mamma" loading="lazy">
+          <img src="assets/img/antes-depois-2.webp" alt="Prima e dopo, pancia di una mamma" loading="lazy">
+          <img src="assets/img/antes-depois-3.webp" alt="Prima e dopo, pancia di una mamma" loading="lazy">
+          <img src="assets/img/antes-depois-4.webp" alt="Prima e dopo, pancia di una mamma" loading="lazy">
+          <img src="assets/img/antes-depois-5.webp" alt="Prima e dopo, pancia di una mamma" loading="lazy">
+          <img src="assets/img/antes-depois-6.webp" alt="Prima e dopo, pancia di una mamma" loading="lazy">
+        </div>
+        <div class="space-2"></div>
+        <div class="content">
+          <h2 class="center"><img class="emoji" src="assets/img/emoji/presente.webp" alt=""> <span class="mark">CHE COSA RICEVI NELLA SFIDA</span></h2>
+          <div class="list">
+            <div class="list-item"><img class="emoji" src="assets/img/emoji/check.webp" alt=""><span><strong>L’allenamento di ogni giorno</strong> (circa 10 minuti, per una pancia più soda e sgonfia)</span></div>
+            <div class="list-item"><img class="emoji" src="assets/img/emoji/check.webp" alt=""><span><strong>L’app con i video guidati</strong> (ti alleni a casa, negli orari che hai)</span></div>
+            <div class="list-item"><img class="emoji" src="assets/img/emoji/check.webp" alt=""><span><strong>Il gruppo di confronto e motivazione</strong> su WhatsApp</span></div>
+            <div class="list-item"><img class="emoji" src="assets/img/emoji/check.webp" alt=""><span><strong>Il supporto quotidiano</strong> di tutto il nostro team</span></div>
+            <div class="list-item"><img class="emoji" src="assets/img/emoji/check.webp" alt=""><span><strong>Una lezione esclusiva</strong> con la nostra nutrizionista</span></div>
+            <div class="list-item"><img class="emoji" src="assets/img/emoji/check.webp" alt=""><span>La lista della spesa ragionata (per <strong>fare la spesa senza sprechi</strong>)</span></div>
+            <div class="list-item"><img class="emoji" src="assets/img/emoji/check.webp" alt=""><span>La guida agli alimenti che accompagnano l’allenamento (<strong>sai che cosa mettere nel piatto</strong>)</span></div>
+          </div>
+        </div>
+        <div class="space-2"></div>
+        <div class="price">
+          <div class="price-top"><img class="emoji" src="assets/img/emoji/calendario.webp" alt=""> PROSSIMO GRUPPO: <span data-grupo></span></div>
+          <div class="price-body">
+            <div class="price-title"><img class="emoji" src="assets/img/emoji/fogo.webp" alt=""> ULTIMI POSTI</div>
+            <div class="price-box">
+              <div class="price-before">Da <s>€ <span data-price-anchor>49,00</span></s> a:</div>
+              <div class="price-value"><small>€</small> <span data-price-now>24,90</span></div>
+              <div class="price-after">pagamento unico</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:14px"><a class="btn green pulse" data-checkout href="https://example.com/checkout"><span class="shine"></span>TOCCA QUI PER ENTRARE NELLA SFIDA E SGONFIARE LA PANCIA</a></div>
+        <div class="space-2"></div>
+        <div class="img w80"><img src="assets/img/giulia-bio.jpg" alt="La tua allenatrice" loading="lazy"></div>
+        <div class="content" style="margin-top:16px">
+          <h2 class="center" style="color:var(--theme)">SARÒ LA TUA ALLENATRICE</h2>
+          <p>Mi chiamo <strong>Giulia</strong> e so cosa vuol dire prendersi cura dei figli, della casa e cercare comunque di ritagliarsi un momento per sé.</p>
+          <p>Per questo ho creato questa sfida: per aiutare le mamme a <strong>ritrovare il corpo di prima</strong> e <strong>rimettersi in forma</strong>, con un metodo pensato apposta per le mamme.</p>
+        </div>
+        <div class="duo" style="margin-top:14px">
+          <img src="assets/img/giulia-treino.jpg" alt="Allenamento della sfida" loading="lazy">
+          <img src="assets/img/giulia-tapete.jpg" alt="Allenamento a casa" loading="lazy">
+        </div>
+        <div class="space-2"></div>
+        <div class="price">
+          <div class="price-top"><img class="emoji" src="assets/img/emoji/calendario.webp" alt=""> PROSSIMO GRUPPO: <span data-grupo></span></div>
+          <div class="price-body">
+            <div class="price-title"><img class="emoji" src="assets/img/emoji/fogo.webp" alt=""> ULTIMI POSTI</div>
+            <div class="price-box">
+              <div class="price-before">Da <s>€ <span data-price-anchor>49,00</span></s> a:</div>
+              <div class="price-value"><small>€</small> <span data-price-now>24,90</span></div>
+              <div class="price-after">pagamento unico</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:14px"><a class="btn green pulse" data-checkout href="https://example.com/checkout"><span class="shine"></span>TOCCA QUI PER ENTRARE NELLA SFIDA E SGONFIARE LA PANCIA</a></div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script src="js/quiz.js"></script>
+</body>
+</html>
