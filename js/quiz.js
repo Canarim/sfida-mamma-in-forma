@@ -208,7 +208,6 @@ var PRICE_NOW = "24,90";
     var focusEl = document.getElementById("dxFocus");
     var trackEl = document.getElementById("dxTrack");
     var linesEl = document.getElementById("dxLines");
-    var noteEl = document.getElementById("dxNote");
     if (!tipoEl || !linesEl) return;
     var tempo = (answers.tempo_parto || "").trim();
     var tipo = (answers.tipo_pancia || "").trim();
@@ -269,20 +268,6 @@ var PRICE_NOW = "24,90";
     }
     if (items.length > 4) items = items.slice(0, 4);
     linesEl.innerHTML = items.join("");
-    var recent = /meno di 1 anno/i.test(tempo);
-    var fear = hasTxt(ost, "sicuro") || hasTxt(ost, "peggiorare");
-    if (noteEl) {
-      if (recent) {
-        noteEl.hidden = false;
-        noteEl.textContent = "Parto recente: inizia solo con il via della tua ostetrica o del medico.";
-      } else if (fear) {
-        noteEl.hidden = false;
-        noteEl.textContent = "Inizia solo con il via della tua ostetrica o del medico, soprattutto se il parto è recente.";
-      } else {
-        noteEl.hidden = true;
-        noteEl.textContent = "";
-      }
-    }
   }
 
   function show(i, fromHistory) {

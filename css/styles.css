@@ -893,3 +893,58 @@ p.small { font-size: 13px; line-height: 1.45; color: var(--muted); }
     transition-duration: .01ms !important;
   }
 }
+
+/* Step 13 (riepilogo): tighter first fold so the CTA stays on screen on short phones. */
+.step[data-step="13"] .step-inner > * {
+  padding-top: .08rem;
+  padding-bottom: .08rem;
+}
+.step[data-step="13"] .dx-banner { margin: 0 0 2px; padding: 8px 12px; }
+.step[data-step="13"] .dx-hero { gap: 8px; margin-top: 0; }
+.step[data-step="13"] .dx-kicker { margin: 0 0 2px; }
+.step[data-step="13"] .dx-tempo { margin: 4px 0 0; }
+.step[data-step="13"] .dx-photo img { max-height: 128px; }
+.step[data-step="13"] .dx-meter { margin-top: 6px; }
+.step[data-step="13"] .dx-meter-head { margin-bottom: 4px; }
+.step[data-step="13"] .dx-meter-marks { margin-top: 4px; }
+.step[data-step="13"] .dx-lines { margin: 6px 0 0; gap: 5px; }
+.step[data-step="13"] .dx-line { padding: 6px 8px; font-size: 12.5px; line-height: 1.28; }
+.step[data-step="13"] .dx-close { margin: 6px 0 4px; }
+.step[data-step="13"] .dx-close p { margin: 0; }
+
+@media (max-height: 700px) {
+  .step[data-step="13"] .dx-photo img { max-height: 104px; }
+  .step[data-step="13"] .dx-profile h2 { font-size: 1.42rem; }
+  .step[data-step="13"] .dx-line { font-size: 12px; padding: 5px 8px; }
+  .step[data-step="13"] .dx-lines { gap: 4px; margin-top: 4px; }
+  .step[data-step="13"] .dx-close { margin: 4px 0 2px; }
+}
+
+/* Very short visible area (phone chrome): keep the CTA pinned, without covering copy. */
+@media (max-height: 600px) {
+  .app:has(.step[data-step="13"].active) { padding-bottom: 0; }
+  .step[data-step="13"] .dx-hero { grid-template-columns: 1fr 38%; gap: 6px; }
+  .step[data-step="13"] .dx-photo img { max-height: 72px; }
+  .step[data-step="13"] .dx-tempo { font-size: .95rem; margin-top: 2px; }
+  .step[data-step="13"] .dx-close { margin: 2px 0; font-size: 13px; }
+  .step[data-step="13"] .dx-cta {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    max-width: 28rem;
+    margin: 0 auto;
+    transform: none;
+    animation: none;
+    z-index: 15;
+    padding: 8px 16px calc(10px + env(safe-area-inset-bottom));
+    background: var(--bg);
+    box-shadow: 0 -12px 18px var(--bg);
+  }
+  .step[data-step="13"].active .step-inner > .dx-cta {
+    animation: none;
+    transform: none;
+  }
+  .step[data-step="13"] .step-inner { padding-bottom: 76px; }
+}
