@@ -72,7 +72,7 @@ src="https://www.facebook.com/tr?id=1137237012272673&ev=PageView&noscript=1"
             <button class="opt featured" type="button"><div class="opt-body"><span class="radio"></span><span class="opt-label">Più di 10 anni</span></div></button>
           </div>
         </div>
-        <div class="alert light" style="margin-top:6px"><p class="center small"><strong>Rispondi al test: alla fine ricevi un riepilogo gratuito, su misura per la tua situazione.</strong></p></div>
+        <div class="alert light" style="margin-top:6px"><p class="center small"><strong>Rispondi al test: alla fine ricevi un riepilogo gratuito, in base alle tue risposte.</strong></p></div>
         <div class="meta"><img class="emoji" src="assets/img/emoji/cronometro.webp" alt="" width="96" height="96" decoding="async"> POCHE DOMANDE, POI IL TUO RIEPILOGO</div>
       </div>
     </section>
@@ -164,7 +164,7 @@ src="https://www.facebook.com/tr?id=1137237012272673&ev=PageView&noscript=1"
             <svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="54" fill="none" stroke-width="10"/><circle class="bar" cx="60" cy="60" r="54" fill="none" stroke-width="10"/></svg>
             <span class="loading-pct">0%</span>
           </div>
-          <p class="loading-title">Analisi in corso</p>
+          <p class="loading-title">Riepilogo in corso</p>
           <p class="loading-desc">Stiamo preparando il tuo riepilogo…</p>
           <div class="typing" aria-hidden="true"><span></span><span></span><span></span></div>
         </div>
@@ -173,13 +173,32 @@ src="https://www.facebook.com/tr?id=1137237012272673&ev=PageView&noscript=1"
 
     <section class="step long" data-step="13" data-name="Riepilogo">
       <div class="step-inner">
-        <div class="content">
-          <p class="center"><span class="pill">Il tuo riepilogo</span></p>
-          <h2 class="center" id="dxTitle" style="margin-top:14px">IL TUO RIEPILOGO</h2>
-          <p id="dxLead" class="dx-lead">In base alle tue risposte, abbiamo preparato un riepilogo su misura.</p>
+        <div class="alert danger dx-banner">
+          <p class="center"><img class="emoji" src="assets/img/emoji/alerta.webp" alt="" width="96" height="96" decoding="async"> <strong>IL TUO RIEPILOGO</strong> <img class="emoji" src="assets/img/emoji/alerta.webp" alt="" width="96" height="96" decoding="async"></p>
         </div>
-        <div class="dx-cards" id="dxCards"></div>
-        <div class="content" style="margin:18px 0 12px"><p class="center"><strong style="color:#e11d48">SI PUÒ LAVORARCI, UN GIORNO ALLA VOLTA</strong></p></div>
+        <div class="dx-hero">
+          <div class="dx-profile">
+            <p class="dx-kicker">In base alle tue risposte</p>
+            <h2 id="dxTipo">IL TUO PROFILO</h2>
+            <p id="dxTempo" class="dx-tempo"></p>
+          </div>
+          <div class="dx-photo">
+            <img id="dxImg" src="assets/img/diagnostico.webp" alt="Cambiamenti che la gravidanza può lasciare sul corpo" width="400" height="454" decoding="async">
+          </div>
+        </div>
+        <div class="dx-meter">
+          <div class="dx-meter-head">
+            <span>Punto di partenza</span>
+            <strong id="dxFocus">Focus: pancia e core</strong>
+          </div>
+          <div class="dx-meter-track" id="dxTrack" role="img" aria-label="Punto di partenza: settimana 1 di 28">
+            <div class="dx-meter-fill" id="dxFill"></div>
+          </div>
+          <div class="dx-meter-marks"><span>Settimana 1</span><span>28 giorni</span></div>
+        </div>
+        <ul class="dx-lines" id="dxLines"></ul>
+        <p class="dx-note" id="dxNote" hidden></p>
+        <div class="content" style="margin:12px 0 10px"><p class="center"><strong style="color:#e11d48">SI PUÒ LAVORARCI, UN GIORNO ALLA VOLTA</strong></p></div>
         <div><button class="btn" type="button" data-next>VEDI LA MIA SOLUZIONE <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
       </div>
     </section>
@@ -192,7 +211,7 @@ src="https://www.facebook.com/tr?id=1137237012272673&ev=PageView&noscript=1"
           <p class="claim">Allenamento sicuro per mamme, 10 minuti al giorno.</p>
         </div>
         <div class="fold-visual">
-          <img src="assets/img/giulia-treino.jpg" alt="Allenamento della sfida, a casa" width="600" height="750" decoding="async">
+          <img src="assets/img/giulia-treino.jpg" alt="Allenamento della Sfida, a casa" width="600" height="750" decoding="async">
         </div>
         <div class="price fold-price">
           <div class="price-top"><img class="emoji" src="assets/img/emoji/calendario.webp" alt=""> ISCRIZIONI APERTE</div>
@@ -212,20 +231,20 @@ src="https://www.facebook.com/tr?id=1137237012272673&ev=PageView&noscript=1"
         </div>
         <div class="space-2"></div>
         <div class="content">
-          <h2 class="center"><span class="mark">PERCHÉ FUNZIONA</span></h2>
+          <h2 class="center"><span class="mark">COME FUNZIONA</span></h2>
         </div>
         <div class="info-cards">
           <div class="info-card"><img class="emoji" src="assets/img/emoji/estrela.webp" alt="" width="96" height="96" decoding="async"><div><strong>Un video al giorno, nell’app</strong><p>Ti alleni a casa, quando hai un momento. Il video è guidato: vai avanti senza pensare a che cosa fare.</p></div></div>
-          <div class="info-card"><img class="emoji" src="assets/img/emoji/check.webp" alt="" width="96" height="96" decoding="async"><div><strong>Pancia e core, più il resto del corpo</strong><p>Ci sono giorni su addome e postura, altri su corpo intero, gambe e un po’ di cardio, e un giorno di recupero attivo.</p></div></div>
-          <div class="info-card"><img class="emoji" src="assets/img/emoji/calendario.webp" alt="" width="96" height="96" decoding="async"><div><strong>28 giorni, uno dopo l’altro</strong><p>Un percorso solo per mamme, con parto naturale o cesareo, pensato per chi ha ancora la pancia del post parto.</p></div></div>
+          <div class="info-card"><img class="emoji" src="assets/img/emoji/check.webp" alt="" width="96" height="96" decoding="async"><div><strong>Pancia e core, più il resto del corpo</strong><p>Ci sono giorni su addome e core, altri su corpo intero, gambe e un po’ di cardio, e un giorno di recupero attivo.</p></div></div>
+          <div class="info-card"><img class="emoji" src="assets/img/emoji/calendario.webp" alt="" width="96" height="96" decoding="async"><div><strong>28 giorni, uno dopo l’altro</strong><p>Un percorso solo per mamme, pensato per chi ha ancora la pancia del post parto, dopo un parto naturale o un cesareo.</p></div></div>
         </div>
         <div class="space-2"></div>
         <div class="content">
           <h2 class="center"><span class="mark">SE IL PARTO È RECENTE</span></h2>
         </div>
         <div class="info-cards">
-          <div class="info-card"><img class="emoji" src="assets/img/emoji/pensando.webp" alt="" width="96" height="96" decoding="async"><div><strong>Prima il via di chi ti segue</strong><p>Se il parto è recente, inizia solo con il via della tua ostetrica o del medico. Questo programma non sostituisce un parere sanitario.</p></div></div>
-          <div class="info-card"><img class="emoji" src="assets/img/emoji/relogio.webp" alt="" width="96" height="96" decoding="async"><div><strong>Tu scegli quando</strong><p>Ti alleni a casa, negli orari che hai. Se senti dolore, fermati e parlane con chi ti segue.</p></div></div>
+          <div class="info-card"><img class="emoji" src="assets/img/emoji/pensando.webp" alt="" width="96" height="96" decoding="async"><div><strong>Prima il via di chi ti segue</strong><p>Se il parto è recente, inizia solo con il via della tua ostetrica o del medico. Questo programma non sostituisce un parere medico.</p></div></div>
+          <div class="info-card"><img class="emoji" src="assets/img/emoji/relogio.webp" alt="" width="96" height="96" decoding="async"><div><strong>Tu scegli quando</strong><p>Ti alleni a casa, quando hai tempo. Se senti dolore, fermati e parlane con la tua ostetrica o il medico.</p></div></div>
           <div class="info-card"><img class="emoji" src="assets/img/emoji/check.webp" alt="" width="96" height="96" decoding="async"><div><strong>Inizi dall’app</strong><p>Dopo l’acquisto entri con l’e-mail dell’ordine. Un pagamento, 28 giorni di video guidati.</p></div></div>
         </div>
         <div class="space-2"></div>

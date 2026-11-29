@@ -138,15 +138,15 @@ var PRICE_NOW = "24,90";
   var REACT = {
     tempo_parto: {
       "Meno di 1 anno": "Ok: un corpo che si sta ancora adattando.",
-      "Da 1 a 5 anni": "Ok, lo annotiamo per il tuo riepilogo.",
+      "Da 1 a 5 anni": "Ok, lo mettiamo nel riepilogo.",
       "Da 5 a 10 anni": "Va bene: si può lavorare anche a distanza di anni.",
       "Più di 10 anni": "Va bene: si può lavorare anche a distanza di anni."
     },
     tipo_pancia: {
-      "Pancia cadente / a grembiule": "Ok, ci lavoriamo su questa forma.",
-      "Pancia gonfia": "Ok, ci lavoriamo su questa forma.",
-      "Pancia a rotolino": "Ok, ci lavoriamo su questa forma.",
-      "Pancia alta": "Ok, ci lavoriamo su questa forma."
+      "Pancia cadente / a grembiule": "Ok, partiamo da questa forma.",
+      "Pancia gonfia": "Ok, partiamo da questa forma.",
+      "Pancia a rotolino": "Ok, partiamo da questa forma.",
+      "Pancia alta": "Ok, partiamo da questa forma."
     },
     rilassamento: {
       "POCA (quasi non si nota e non mi dà fastidio)": "Ok, lo teniamo presente.",
@@ -181,10 +181,35 @@ var PRICE_NOW = "24,90";
     return t.indexOf(String(needle).toLowerCase()) !== -1;
   }
 
+  function esc(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  var TIPO_TITLE = {
+    "Pancia cadente / a grembiule": "PANCIA CADENTE",
+    "Pancia gonfia": "PANCIA GONFIA",
+    "Pancia a rotolino": "PANCIA A ROTOLINO",
+    "Pancia alta": "PANCIA ALTA"
+  };
+  var TEMPO_LABEL = {
+    "Meno di 1 anno": "Parto da meno di 1 anno",
+    "Da 1 a 5 anni": "Parto da 1 a 5 anni",
+    "Da 5 a 10 anni": "Parto da 5 a 10 anni",
+    "Più di 10 anni": "Parto da più di 10 anni"
+  };
+
   function fillDiagnosis() {
-    var lead = document.getElementById("dxLead");
-    var cards = document.getElementById("dxCards");
-    if (!lead || !cards) return;
+    var tipoEl = document.getElementById("dxTipo");
+    var tempoEl = document.getElementById("dxTempo");
+    var focusEl = document.getElementById("dxFocus");
+    var trackEl = document.getElementById("dxTrack");
+    var linesEl = document.getElementById("dxLines");
+    var noteEl = document.getElementById("dxNote");
+    if (!tipoEl || !linesEl) return;
     var tempo = (answers.tempo_parto || "").trim();
     var tipo = (answers.tipo_pancia || "").trim();
     var pelle = (answers.rilassamento || "").trim();
@@ -192,69 +217,72 @@ var PRICE_NOW = "24,90";
     var s1 = asList(answers.segnali_1);
     var s2 = asList(answers.segnali_2);
     var ost = asList(answers.ostacoli);
-    var bits = [];
-    if (tempo) bits.push("hai partorito da " + tempo.toLowerCase());
-    if (tipo) bits.push("descrivi una " + tipo.toLowerCase());
-    lead.textContent = bits.length
-      ? ("Nel test " + bits.join(" e ") + ". È un quadro frequente dopo la gravidanza.")
-      : "In base alle tue risposte, abbiamo preparato un riepilogo su misura.";
+    tipoEl.textContent = TIPO_TITLE[tipo] || "IL TUO PROFILO";
+    tempoEl.textContent = TEMPO_LABEL[tempo] || "";
+    var focus = profilo.indexOf("perdere peso") !== -1
+      ? "Focus: pancia e corpo intero"
+      : "Focus: pancia e core";
+    if (focusEl) focusEl.textContent = focus;
+    if (trackEl) {
+      trackEl.setAttribute("aria-label", "Punto di partenza: settimana 1 di 28. " + focus);
+    }
+    function line(icon, text) {
+      return '<li class="dx-line"><img class="emoji" src="assets/img/emoji/' + icon + '.webp" alt="" width="96" height="96" decoding="async"><span>' + text + "</span></li>";
+    }
     var items = [];
-    items.push({
-      t: "Che cosa fa la Sfida",
-      p: "Per 28 giorni lavori a casa, dall’app: ci sono giorni su pancia e core, altri su corpo intero e un giorno di recupero attivo."
-    });
+    items.push(line("check", "28 giorni con l’app: pancia e core, corpo intero e un giorno di recupero attivo."));
     if (profilo.indexOf("perdere peso") !== -1) {
-      items.push({
-        t: "Oltre alla pancia",
-        p: "Hai detto che vuoi lavorare anche sul peso. Nel percorso ci sono anche giorni di corpo intero, gambe e un po’ di cardio. Non promettiamo un numero di chili."
-      });
+      items.push(line("estrela", "Vuoi lavorare anche sul peso: ci sono anche giorni di corpo intero, gambe e cardio."));
     } else if (profilo) {
-      items.push({
-        t: "La pancia del post parto",
-        p: "Hai detto che il peso è tornato, ma la pancia no. I giorni su addome e postura servono proprio a lavorare su questa tenuta, un video al giorno."
-      });
+      items.push(line("check", "Il peso è tornato, la pancia no: nei giorni su addome e core lavori su questa tenuta."));
     }
     if (/TANTA/i.test(pelle)) {
-      items.push({
-        t: "La pelle della pancia",
-        p: "Hai segnalato la pelle molto rilassata. Lavoriamo sulla tenuta dell’addome con il movimento di ogni giorno. Non è un trattamento sulla pelle."
-      });
+      items.push(line("check", "Pelle molto rilassata: l’allenamento lavora sulla tenuta dell’addome."));
+    }
+    function shortSignal(s) {
+      s = String(s);
+      if (/Mal di schiena/i.test(s)) return "mal di schiena";
+      if (/energia|stanchezza/i.test(s)) return "poca energia";
+      if (/Addome debole|poco tono/i.test(s)) return "addome debole";
+      if (/gonfia/i.test(s)) return "gonfiore nella giornata";
+      if (/perdite/i.test(s)) return "perdite";
+      if (/rapporti/i.test(s)) return "dolore nei rapporti";
+      if (/stitichezza/i.test(s)) return "stitichezza";
+      if (/fatica ad andare/i.test(s)) return "fatica in bagno";
+      return s.split(" / ")[0].toLowerCase();
     }
     var clin = [];
+    var other = [];
     s1.concat(s2).forEach(function (s) {
       if (/perdite|rapporti|stitichezza|fatica ad andare/i.test(s)) clin.push(s);
+      else other.push(s);
     });
+    var sig = (clin.length ? clin : other).map(shortSignal);
+    if (sig.length > 2) sig = sig.slice(0, 2);
     if (clin.length) {
-      items.push({
-        t: "Segnali da approfondire con chi ti segue",
-        p: "Hai segnalato anche: " + clin.join("; ") + ". Su questo, parla con la tua ostetrica o il medico. La Sfida è un allenamento a casa, non un percorso clinico."
-      });
-    } else if (hasTxt(s2, "addome debole") || hasTxt(s2, "gonfia") || hasTxt(s1, "Mal di schiena") || hasTxt(s1, "energia")) {
-      items.push({
-        t: "Quello che hai notato",
-        p: "Nel test hai segnalato anche senso di poco tono o gonfiore nella giornata. Ci lavoriamo con i giorni su core e postura, senza sostituire un parere sanitario."
-      });
-    }
-    if (hasTxt(ost, "sicuro") || hasTxt(ost, "peggiorare")) {
-      items.push({
-        t: "La paura di peggiorare",
-        p: "Se il parto è recente, inizia solo con il via della tua ostetrica o del medico. I video sono guidati e tu scegli quando farli. Se senti dolore, fermati."
-      });
-    } else if (/meno di 1 anno/i.test(tempo)) {
-      items.push({
-        t: "Se il parto è recente",
-        p: "Inizia solo con il via della tua ostetrica o del medico. La prima settimana è più dolce, con un giorno di recupero attivo."
-      });
+      items.push(line("pensando", "Hai indicato anche: " + esc(sig.join(", ")) + ". Parlane con la tua ostetrica o il medico."));
+    } else if (other.length) {
+      items.push(line("check", "Hai indicato anche: " + esc(sig.join(", ")) + ". Questo non sostituisce un parere medico."));
     }
     if (hasTxt(ost, "tempo") || hasTxt(ost, "stanchezza") || hasTxt(ost, "energia")) {
-      items.push({
-        t: "Poco tempo, poca energia",
-        p: "Ogni giorno c’è un video da fare a casa, quando hai un momento. Non devi uscire e non devi montare una scheda da sola."
-      });
+      items.push(line("relogio", "Poco tempo o poca energia: un video al giorno, a casa, quando hai un momento."));
     }
-    cards.innerHTML = items.map(function (it) {
-      return '<div class="dx-card"><strong>' + it.t + "</strong><p>" + it.p + "</p></div>";
-    }).join("");
+    if (items.length > 4) items = items.slice(0, 4);
+    linesEl.innerHTML = items.join("");
+    var recent = /meno di 1 anno/i.test(tempo);
+    var fear = hasTxt(ost, "sicuro") || hasTxt(ost, "peggiorare");
+    if (noteEl) {
+      if (recent) {
+        noteEl.hidden = false;
+        noteEl.textContent = "Parto recente: inizia solo con il via della tua ostetrica o del medico.";
+      } else if (fear) {
+        noteEl.hidden = false;
+        noteEl.textContent = "Inizia solo con il via della tua ostetrica o del medico, soprattutto se il parto è recente.";
+      } else {
+        noteEl.hidden = true;
+        noteEl.textContent = "";
+      }
+    }
   }
 
   function show(i, fromHistory) {
