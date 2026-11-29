@@ -948,3 +948,19 @@ p.small { font-size: 13px; line-height: 1.45; color: var(--muted); }
   }
   .step[data-step="13"] .step-inner { padding-bottom: 76px; }
 }
+
+/* v4: more breathing room around the closing line */
+.step[data-step="13"] .dx-close { margin: 14px 0 10px; }
+.step[data-step="13"] .dx-close p { text-wrap: balance; line-height: 1.25; }
+@media (max-height: 700px) {
+  .step[data-step="13"] .dx-close { margin: 12px 0 8px; }
+}
+@media (max-height: 600px) {
+  .step[data-step="13"] .dx-close { margin: 6px 0 2px; }
+}
+@media (max-height: 600px) {
+  .step[data-step="13"] .dx-line { padding: 4px 8px; line-height: 1.22; }
+  .step[data-step="13"] .dx-lines { gap: 3px; }
+  .step[data-step="13"] .dx-banner { padding: 6px 12px; }
+  .step[data-step="13"] .dx-meter { margin-top: 3px; }
+}
