@@ -663,6 +663,48 @@ p.small { font-size: 13px; line-height: 1.45; color: var(--muted); }
   .opt-body { padding: 12px; gap: 8px; }
 }
 
+/* Passo 15: CTA de compra na primeira dobra, sem alterar o botão global. */
+.step[data-step="15"] .fold-intro h1 { margin-top: 10px; }
+.step[data-step="15"] .fold-visual {
+  display: flex;
+  justify-content: center;
+}
+.step[data-step="15"] .fold-visual img {
+  width: auto;
+  max-width: 58%;
+  height: auto;
+  max-height: 168px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.step[data-step="15"] .fold-price .price-body {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 12px 14px 14px;
+}
+.step[data-step="15"] .fold-price .price-title { text-align: center; }
+.step[data-step="15"] .fold-price .price-box {
+  text-align: center;
+  width: 100%;
+}
+.step[data-step="15"] .fold-cta { margin-top: 10px; }
+@media (max-width: 480px) {
+  .step[data-step="15"] .fold-intro h1 {
+    font-size: 1.62rem;
+    margin-top: 8px;
+    margin-bottom: .35rem;
+  }
+  .step[data-step="15"] .fold-intro .claim { font-size: .95rem; }
+  .step[data-step="15"] .fold-visual img { max-height: 132px; max-width: 48%; }
+  .step[data-step="15"] .fold-price .price-top { padding: 8px 10px; }
+  .step[data-step="15"] .fold-price .price-title { font-size: 16px; }
+  .step[data-step="15"] .step-inner > .fold-intro,
+  .step[data-step="15"] .step-inner > .fold-visual,
+  .step[data-step="15"] .step-inner > .fold-price,
+  .step[data-step="15"] .step-inner > .fold-cta { padding-top: .08rem; padding-bottom: .08rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .01ms !important;
