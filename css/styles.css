@@ -707,6 +707,70 @@ p.small { font-size: 13px; line-height: 1.45; color: var(--muted); }
   .step[data-step="15"] .step-inner > .fold-cta { padding-top: .08rem; padding-bottom: .08rem; }
 }
 
+
+/* Contraste sólido do preço (o degradê sumia no celular). Não altera o valor. */
+.price-value {
+  background: none;
+  -webkit-background-clip: unset;
+  background-clip: unset;
+  color: var(--theme-dark);
+  -webkit-text-fill-color: var(--theme-dark);
+}
+
+.progress-count {
+  flex: none;
+  margin-left: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--theme-dark);
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+
+.micro-react {
+  position: fixed;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(8px);
+  z-index: 20;
+  max-width: calc(100% - 32px);
+  padding: 10px 16px;
+  border-radius: 99px;
+  background: var(--title);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s var(--ease), transform .2s var(--ease);
+}
+.micro-react.on {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.dx-lead { margin-top: 10px; text-align: center; }
+.dx-cards, .info-cards { display: grid; gap: 10px; margin-top: 12px; }
+.dx-card, .info-card {
+  background: #fff;
+  border: 1px solid var(--theme-line);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-sm);
+}
+.dx-card strong, .info-card strong {
+  display: block;
+  font-family: "Plus Jakarta Sans", Inter, sans-serif;
+  font-size: 15px;
+  color: var(--title);
+  margin-bottom: 4px;
+}
+.dx-card p, .info-card p { margin: 0; font-size: 14px; line-height: 1.4; color: var(--text); }
+.info-card { display: flex; gap: 10px; align-items: flex-start; }
+.info-card .emoji { flex: none; margin-top: 2px; width: 22px; height: 22px; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .01ms !important;

@@ -120,6 +120,143 @@ var PRICE_NOW = "24,90";
     return 0;
   }
 
+  function emitStep(step) {
+    var detail = {
+      stepId: stepId(step),
+      name: step.getAttribute("data-name") || "",
+      index: current + 1,
+      total: steps.length
+    };
+    document.dispatchEvent(new CustomEvent("sfida:step", { detail: detail }));
+    if (typeof window.sfidaOnStep === "function") {
+      try { window.sfidaOnStep(detail); } catch (e) {}
+    }
+  }
+
+  var reactEl = document.getElementById("microReact");
+  var reactTimer;
+  var REACT = {
+    tempo_parto: {
+      "Meno di 1 anno": "Ok: un corpo che si sta ancora adattando.",
+      "Da 1 a 5 anni": "Ok, lo annotiamo per il tuo riepilogo.",
+      "Da 5 a 10 anni": "Va bene: si può lavorare anche a distanza di anni.",
+      "Più di 10 anni": "Va bene: si può lavorare anche a distanza di anni."
+    },
+    tipo_pancia: {
+      "Pancia cadente / a grembiule": "Ok, ci lavoriamo su questa forma.",
+      "Pancia gonfia": "Ok, ci lavoriamo su questa forma.",
+      "Pancia a rotolino": "Ok, ci lavoriamo su questa forma.",
+      "Pancia alta": "Ok, ci lavoriamo su questa forma."
+    },
+    rilassamento: {
+      "POCA (quasi non si nota e non mi dà fastidio)": "Ok, lo teniamo presente.",
+      "MEDIA (si vede, ma non è eccessiva)": "Ok, lo teniamo presente.",
+      "TANTA (è molto evidente e mi dà fastidio)": "Ok, lo teniamo presente."
+    },
+    profilo: {
+      "Sono tornata al mio peso, ma la pancia del post parto è ancora lì": "Ok: partiamo dalla pancia.",
+      "Oltre alla pancia, voglio anche perdere peso": "Ok: pancia e corpo intero."
+    }
+  };
+
+  function showReact(msg) {
+    if (!reactEl || !msg) return;
+    clearTimeout(reactTimer);
+    reactEl.hidden = false;
+    reactEl.textContent = msg;
+    reactEl.classList.add("on");
+    reactTimer = setTimeout(function () {
+      reactEl.classList.remove("on");
+      reactTimer = setTimeout(function () { reactEl.hidden = true; }, 220);
+    }, 900);
+  }
+
+  function asList(v) {
+    if (v == null || v === "") return [];
+    return (Array.isArray(v) ? v : [v]).filter(Boolean);
+  }
+
+  function hasTxt(list, needle) {
+    var t = list.join(" ").toLowerCase();
+    return t.indexOf(String(needle).toLowerCase()) !== -1;
+  }
+
+  function fillDiagnosis() {
+    var lead = document.getElementById("dxLead");
+    var cards = document.getElementById("dxCards");
+    if (!lead || !cards) return;
+    var tempo = (answers.tempo_parto || "").trim();
+    var tipo = (answers.tipo_pancia || "").trim();
+    var pelle = (answers.rilassamento || "").trim();
+    var profilo = (answers.profilo || "").trim();
+    var s1 = asList(answers.segnali_1);
+    var s2 = asList(answers.segnali_2);
+    var ost = asList(answers.ostacoli);
+    var bits = [];
+    if (tempo) bits.push("hai partorito da " + tempo.toLowerCase());
+    if (tipo) bits.push("descrivi una " + tipo.toLowerCase());
+    lead.textContent = bits.length
+      ? ("Nel test " + bits.join(" e ") + ". È un quadro frequente dopo la gravidanza.")
+      : "In base alle tue risposte, abbiamo preparato un riepilogo su misura.";
+    var items = [];
+    items.push({
+      t: "Che cosa fa la Sfida",
+      p: "Per 28 giorni lavori a casa, dall’app: ci sono giorni su pancia e core, altri su corpo intero e un giorno di recupero attivo."
+    });
+    if (profilo.indexOf("perdere peso") !== -1) {
+      items.push({
+        t: "Oltre alla pancia",
+        p: "Hai detto che vuoi lavorare anche sul peso. Nel percorso ci sono anche giorni di corpo intero, gambe e un po’ di cardio. Non promettiamo un numero di chili."
+      });
+    } else if (profilo) {
+      items.push({
+        t: "La pancia del post parto",
+        p: "Hai detto che il peso è tornato, ma la pancia no. I giorni su addome e postura servono proprio a lavorare su questa tenuta, un video al giorno."
+      });
+    }
+    if (/TANTA/i.test(pelle)) {
+      items.push({
+        t: "La pelle della pancia",
+        p: "Hai segnalato la pelle molto rilassata. Lavoriamo sulla tenuta dell’addome con il movimento di ogni giorno. Non è un trattamento sulla pelle."
+      });
+    }
+    var clin = [];
+    s1.concat(s2).forEach(function (s) {
+      if (/perdite|rapporti|stitichezza|fatica ad andare/i.test(s)) clin.push(s);
+    });
+    if (clin.length) {
+      items.push({
+        t: "Segnali da approfondire con chi ti segue",
+        p: "Hai segnalato anche: " + clin.join("; ") + ". Su questo, parla con la tua ostetrica o il medico. La Sfida è un allenamento a casa, non un percorso clinico."
+      });
+    } else if (hasTxt(s2, "addome debole") || hasTxt(s2, "gonfia") || hasTxt(s1, "Mal di schiena") || hasTxt(s1, "energia")) {
+      items.push({
+        t: "Quello che hai notato",
+        p: "Nel test hai segnalato anche senso di poco tono o gonfiore nella giornata. Ci lavoriamo con i giorni su core e postura, senza sostituire un parere sanitario."
+      });
+    }
+    if (hasTxt(ost, "sicuro") || hasTxt(ost, "peggiorare")) {
+      items.push({
+        t: "La paura di peggiorare",
+        p: "Se il parto è recente, inizia solo con il via della tua ostetrica o del medico. I video sono guidati e tu scegli quando farli. Se senti dolore, fermati."
+      });
+    } else if (/meno di 1 anno/i.test(tempo)) {
+      items.push({
+        t: "Se il parto è recente",
+        p: "Inizia solo con il via della tua ostetrica o del medico. La prima settimana è più dolce, con un giorno di recupero attivo."
+      });
+    }
+    if (hasTxt(ost, "tempo") || hasTxt(ost, "stanchezza") || hasTxt(ost, "energia")) {
+      items.push({
+        t: "Poco tempo, poca energia",
+        p: "Ogni giorno c’è un video da fare a casa, quando hai un momento. Non devi uscire e non devi montare una scheda da sola."
+      });
+    }
+    cards.innerHTML = items.map(function (it) {
+      return '<div class="dx-card"><strong>' + it.t + "</strong><p>" + it.p + "</p></div>";
+    }).join("");
+  }
+
   function show(i, fromHistory) {
     if (i < 0 || i >= steps.length || i === current) return;
     var prev = current >= 0 ? steps[current] : null;
@@ -132,7 +269,9 @@ var PRICE_NOW = "24,90";
       });
       step.classList.add("active");
       window.scrollTo(0, 0);
+      if (stepId(step) === 13) fillDiagnosis();
       if (step.hasAttribute("data-loading")) runLoading(step);
+      emitStep(step);
     }
     if (prev) {
       prev.classList.add("leaving");
@@ -146,6 +285,8 @@ var PRICE_NOW = "24,90";
       progressTrack.setAttribute("aria-valuemax", String(steps.length));
       progressTrack.setAttribute("aria-valuetext", "Passo " + (i + 1) + " di " + steps.length);
     }
+    var progressLabel = document.getElementById("progressLabel");
+    if (progressLabel) progressLabel.textContent = (i + 1) + " / " + steps.length;
     backBtn.classList.toggle("hidden", i === 0 || step.hasAttribute("data-loading"));
     refreshCheckoutLinks();
     if (stepId(step) === 13) track("ViewContent");
@@ -209,11 +350,13 @@ var PRICE_NOW = "24,90";
           group.dataset.locked = "1";
           opts.forEach(function (o) { o.classList.remove("selected"); });
           opt.classList.add("selected");
-          remember(group.dataset.name, labelOf(opt));
+          var chosen = labelOf(opt);
+          remember(group.dataset.name, chosen);
+          showReact((REACT[group.dataset.name] && REACT[group.dataset.name][chosen]) || "Ok, andiamo avanti.");
           setTimeout(function () {
             next();
             delete group.dataset.locked;
-          }, 420);
+          }, 780);
         } else {
           var isNone = opt.hasAttribute("data-none");
           opts.forEach(function (o) {
@@ -238,13 +381,19 @@ var PRICE_NOW = "24,90";
   document.querySelectorAll("[data-next]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       tap();
-      var group = btn.closest(".step").querySelector('.options[data-type="multi"]');
-      if (group && !group.querySelector(".opt.selected")) {
+      var stepEl = btn.closest(".step");
+      var groups = stepEl ? stepEl.querySelectorAll('.options[data-type="multi"]') : [];
+      var missing = false;
+      Array.prototype.forEach.call(groups, function (group) {
+        if (!group.querySelector(".opt.selected")) missing = true;
+      });
+      if (missing) {
         btn.classList.remove("shake");
         void btn.offsetWidth;
         btn.classList.add("shake");
         return;
       }
+      if (groups.length) showReact("Ok, andiamo avanti.");
       next();
     });
   });
@@ -315,27 +464,6 @@ var PRICE_NOW = "24,90";
       goTo((active + 1) % slides.length);
     }, 3200);
   });
-
-  (function periodo() {
-    var MESI = ["GENNAIO", "FEBBRAIO", "MARZO", "APRILE", "MAGGIO", "GIUGNO", "LUGLIO", "AGOSTO", "SETTEMBRE", "OTTOBRE", "NOVEMBRE", "DICEMBRE"];
-    function formatPeriodo(now) {
-      var today = new Date(now.getTime());
-      today.setHours(12, 0, 0, 0);
-      var daysFromMonday = (today.getDay() + 6) % 7;
-      var ini = new Date(today);
-      ini.setDate(today.getDate() - daysFromMonday);
-      var fim = new Date(ini);
-      fim.setDate(ini.getDate() + 6);
-      if (ini.getMonth() === fim.getMonth()) {
-        return "DAL " + ini.getDate() + " AL " + fim.getDate() + " " + MESI[fim.getMonth()];
-      }
-      return "DAL " + ini.getDate() + " " + MESI[ini.getMonth()] + " AL " + fim.getDate() + " " + MESI[fim.getMonth()];
-    }
-    var txt = formatPeriodo(new Date());
-    document.querySelectorAll("[data-grupo]").forEach(function (el) {
-      el.textContent = txt;
-    });
-  })();
 
   var requested = parseInt(new URLSearchParams(window.location.search).get("etapa"), 10);
   var hashStep = parseInt(String(window.location.hash || "").replace("#", ""), 10);
