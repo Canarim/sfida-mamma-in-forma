@@ -1,3 +1,5 @@
+@font-face{font-family:"Inter";src:url("../fonts/inter-latin.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url("../fonts/jakarta-latin.woff2") format("woff2");font-weight:700 800;font-style:normal;font-display:swap}
 :root {
   --theme: #b5179e;
   --theme-2: #d6338a;

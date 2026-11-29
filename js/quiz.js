@@ -92,6 +92,18 @@ var PRICE_NOW = "24,90";
       function go() {
         if (went) return;
         went = true;
+        try {
+          var next = new URL(href, window.location.href);
+          var patched = new URL(a.href, window.location.href);
+          ["lab", "xcod"].forEach(function (k) {
+            var v = patched.searchParams.get(k);
+            if (v && !next.searchParams.has(k)) {
+              var q = next.searchParams.toString();
+              next.search = k + "=" + encodeURIComponent(v) + (q ? "&" + q : "");
+            }
+          });
+          href = next.toString();
+        } catch (err) {}
         window.location.href = href;
       }
       track("InitiateCheckout", { value: 24.90, currency: "EUR" });

@@ -7,9 +7,9 @@
 <meta name="theme-color" content="#fcf8fa">
 <title>Sfida Mamma in Forma – 28 Giorni</title>
 <meta name="description" content="Test gratuito per mamme: un allenamento sicuro, 10 minuti al giorno, per 28 giorni. Obiettivo: pancia più soda e sgonfia.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="font" href="fonts/inter-latin.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="fonts/jakarta-latin.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/img/giulia-capa.webp" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="css/styles.css">
 <!-- Meta Pixel Code -->
 <script>
@@ -28,6 +28,9 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=1137237012272673&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
+<!-- Visitas do painel: registra a visita e cada passo do quiz; no toque do checkout acrescenta lab=lv_ (xcod na Hotmart) sem trocar UTM nem respostas. -->
+<script async src="https://painel.labofertas.com/api/lp/script?k=1dc94027e6556594bb5636aa638f7d74"></script>
+
 </head>
 <body>
 
@@ -50,18 +53,18 @@ src="https://www.facebook.com/tr?id=1137237012272673&ev=PageView&noscript=1"
     </div>
   </div>
 
-  <div class="steps" id="steps">
+  <div class="steps" id="steps" data-lab-quiz="sfida-mamma-quiz">
 
     <section class="step" data-step="1" data-name="Inizio">
       <div class="step-inner">
-        <div class="img w53 square"><img src="assets/img/giulia-capa.jpg" alt="Giulia" fetchpriority="high"></div>
+        <div class="img w53 square"><img src="assets/img/giulia-capa.webp" alt="Giulia" fetchpriority="high" width="640" height="640" decoding="async"></div>
         <div class="space-1"></div>
         <div>
           <div class="content intro center">
             <span class="pill">Per iniziare, raccontaci:</span>
             <h2 class="center">Quanto tempo è passato dal tuo ultimo parto?</h2>
           </div>
-          <div class="options cols-2" data-type="single" data-name="tempo_parto">
+          <div class="options cols-2" data-type="single" data-name="tempo_parto" data-lab-pergunta="tempo_parto">
             <button class="opt featured" type="button"><div class="opt-body"><span class="radio"></span><span class="opt-label">Meno di 1 anno</span></div></button>
             <button class="opt featured" type="button"><div class="opt-body"><span class="radio"></span><span class="opt-label">Da 1 a 5 anni</span></div></button>
             <button class="opt featured" type="button"><div class="opt-body"><span class="radio"></span><span class="opt-label">Da 5 a 10 anni</span></div></button>
@@ -69,7 +72,7 @@ src="https://www.facebook.com/tr?id=1137237012272673&ev=PageView&noscript=1"
           </div>
         </div>
         <div class="alert light" style="margin-top:6px"><p class="center small"><strong>Rispondi al test: alla fine ricevi un riepilogo gratuito, su misura per la tua situazione.</strong></p></div>
-        <div class="meta"><img class="emoji" src="assets/img/emoji/cronometro.webp" alt=""> TEMPO STIMATO: <strong>49 SECONDI</strong></div>
+        <div class="meta"><img class="emoji" src="assets/img/emoji/cronometro.webp" alt="" width="96" height="96" decoding="async"> TEMPO STIMATO: <strong>49 SECONDI</strong></div>
       </div>
     </section>
 
@@ -77,11 +80,11 @@ src="https://www.facebook.com/tr?id=1137237012272673&ev=PageView&noscript=1"
       <div class="step-inner">
         <div>
           <div class="content intro"><h2 class="center">Che tipo di pancia somiglia di più alla tua, oggi?</h2></div>
-          <div class="options cols-2" data-type="single" data-name="tipo_pancia">
-            <button class="opt" type="button"><div class="opt-img"><img src="assets/img/barriga-caida.jpg" alt="Pancia cadente, profilo laterale"></div><div class="opt-body"><span class="radio"></span><span class="opt-label">Pancia cadente / a grembiule</span></div></button>
-            <button class="opt" type="button"><div class="opt-img"><img src="assets/img/barriga-estufada.jpg" alt="Pancia gonfia, di fronte"></div><div class="opt-body"><span class="radio"></span><span class="opt-label">Pancia gonfia</span></div></button>
-            <button class="opt" type="button"><div class="opt-img"><img src="assets/img/barriga-pochete.jpg" alt="Pancia a rotolino sopra la vita"></div><div class="opt-body"><span class="radio"></span><span class="opt-label">Pancia a rotolino</span></div></button>
-            <button class="opt" type="button"><div class="opt-img"><img src="assets/img/barriga-estomago-alto.jpg" alt="Pancia alta, sotto il seno"></div><div class="opt-body"><span class="radio"></span><span class="opt-label">Pancia alta</span></div></button>
+          <div class="options cols-2" data-type="single" data-name="tipo_pancia" data-lab-pergunta="tipo_pancia">
+            <button class="opt" type="button"><div class="opt-img"><img src="assets/img/barriga-caida.webp" alt="Pancia cadente, profilo laterale" width="440" height="441" loading="lazy" decoding="async"></div><div class="opt-body"><span class="radio"></span><span class="opt-label">Pancia cadente / a grembiule</span></div></button>
+            <button class="opt" type="button"><div class="opt-img"><img src="assets/img/barriga-estufada.webp" alt="Pancia gonfia, di fronte" width="440" height="440" loading="lazy" decoding="async"></div><div class="opt-body"><span class="radio"></span><span class="opt-label">Pancia gonfia</span></div></button>
+            <button class="opt" type="button"><div class="opt-img"><img src="assets/img/barriga-pochete.webp" alt="Pancia a rotolino sopra la vita" width="440" height="440" loading="lazy" decoding="async"></div><div class="opt-body"><span class="radio"></span><span class="opt-label">Pancia a rotolino</span></div></button>
+            <button class="opt" type="button"><div class="opt-img"><img src="assets/img/barriga-estomago-alto.webp" alt="Pancia alta, sotto il seno" width="440" height="439" loading="lazy" decoding="async"></div><div class="opt-body"><span class="radio"></span><span class="opt-label">Pancia alta</span></div></button>
           </div>
         </div>
       </div>
@@ -91,7 +94,7 @@ src="https://www.facebook.com/tr?id=1137237012272673&ev=PageView&noscript=1"
       <div class="step-inner">
         <div>
           <div class="content intro"><h2 class="center">Guardando la pancia, quanto è rilassata la pelle?</h2></div>
-          <div class="options" data-type="single" data-icon="letter" data-name="rilassamento">
+          <div class="options" data-type="single" data-icon="letter" data-name="rilassamento" data-lab-pergunta="rilassamento">
             <button class="opt" type="button"><div class="opt-body"><span class="opt-label"><strong>POCA</strong> (quasi non si nota e non mi dà fastidio)</span></div></button>
             <button class="opt" type="button"><div class="opt-body"><span class="opt-label"><strong>MEDIA</strong> (si vede, ma non è eccessiva)</span></div></button>
             <button class="opt" type="button"><div class="opt-body"><span class="opt-label"><strong>TANTA</strong> (è molto evidente e mi dà fastidio)</span></div></button>
@@ -104,9 +107,9 @@ src="https://www.facebook.com/tr?id=1137237012272673&ev=PageView&noscript=1"
       <div class="step-inner">
         <div>
           <div class="content intro"><h2 class="center">Con quale delle due ti riconosci di più?</h2></div>
-          <div class="options cols-2" data-type="single" data-name="profilo">
-            <button class="opt" type="button"><div class="opt-img"><img src="assets/img/mae-magra-barriga.jpg" alt="Mamma con la pancia del post parto, profilo"></div><div class="opt-body"><span class="radio"></span><span class="opt-label">Sono tornata al mio peso, ma la pancia del post parto è ancora lì</span></div></button>
-            <button class="opt" type="button"><div class="opt-img"><img src="assets/img/mae-sobrepeso.jpg" alt="Mamma che vuole lavorare anche sul peso"></div><div class="opt-body"><span class="radio"></span><span class="opt-label">Oltre alla pancia, voglio anche perdere peso</span></div></button>
+          <div class="options cols-2" data-type="single" data-name="profilo" data-lab-pergunta="profilo">
+            <button class="opt" type="button"><div class="opt-img"><img src="assets/img/mae-magra-barriga.webp" alt="Mamma con la pancia del post parto, profilo" width="404" height="552" loading="lazy" decoding="async"></div><div class="opt-body"><span class="radio"></span><span class="opt-label">Sono tornata al mio peso, ma la pancia del post parto è ancora lì</span></div></button>
+            <button class="opt" type="button"><div class="opt-img"><img src="assets/img/mae-sobrepeso.webp" alt="Mamma che vuole lavorare anche sul peso" width="404" height="552" loading="lazy" decoding="async"></div><div class="opt-body"><span class="radio"></span><span class="opt-label">Oltre alla pancia, voglio anche perdere peso</span></div></button>
           </div>
         </div>
       </div>
@@ -116,7 +119,7 @@ src="https://www.facebook.com/tr?id=1137237012272673&ev=PageView&noscript=1"
       <div class="step-inner">
         <div>
           <div class="content intro"><h2 class="center">Quanti chili pensi di voler perdere?</h2></div>
-          <div class="options" data-type="single" data-icon="letter" data-name="chili">
+          <div class="options" data-type="single" data-icon="letter" data-name="chili" data-lab-pergunta="chili">
             <button class="opt" type="button"><div class="opt-body"><span class="opt-label">Non devo perdere peso</span></div></button>
             <button class="opt" type="button"><div class="opt-body"><span class="opt-label">Da 1 a 5 kg</span></div></button>
             <button class="opt" type="button"><div class="opt-body"><span class="opt-label">Da 6 a 10 kg</span></div></button>
@@ -149,15 +152,15 @@ src="https://www.facebook.com/tr?id=1137237012272673&ev=PageView&noscript=1"
         </div>
         <div>
           <div class="carousel">
-            <div class="slide"><img src="assets/img/antes-depois-1.webp" alt="Prima e dopo, pancia di una mamma"><p>Vedi altri risultati <img class="emoji" src="assets/img/emoji/seta.webp" alt=""></p></div>
-            <div class="slide"><img src="assets/img/antes-depois-2.webp" alt="Prima e dopo, pancia di una mamma"><p>Vedi altri risultati <img class="emoji" src="assets/img/emoji/seta.webp" alt=""></p></div>
-            <div class="slide"><img src="assets/img/antes-depois-3.webp" alt="Prima e dopo, pancia di una mamma"><p>Vedi altri risultati <img class="emoji" src="assets/img/emoji/seta.webp" alt=""></p></div>
-            <div class="slide"><img src="assets/img/antes-depois-4.webp" alt="Prima e dopo, pancia di una mamma"><p>Vedi altri risultati <img class="emoji" src="assets/img/emoji/seta.webp" alt=""></p></div>
-            <div class="slide"><img src="assets/img/antes-depois-5.webp" alt="Prima e dopo, pancia di una mamma"><p>Vedi altri risultati <img class="emoji" src="assets/img/emoji/seta.webp" alt=""></p></div>
-            <div class="slide"><img src="assets/img/antes-depois-6.webp" alt="Prima e dopo, pancia di una mamma"><p>Vedi altri risultati <img class="emoji" src="assets/img/emoji/seta.webp" alt=""></p></div>
-            <div class="slide"><img src="assets/img/antes-depois-7.webp" alt="Prima e dopo, pancia di una mamma"><p>Vedi altri risultati <img class="emoji" src="assets/img/emoji/seta.webp" alt=""></p></div>
-            <div class="slide"><img src="assets/img/antes-depois-8.webp" alt="Prima e dopo, pancia di una mamma"><p>Vedi altri risultati <img class="emoji" src="assets/img/emoji/seta.webp" alt=""></p></div>
-            <div class="slide"><img src="assets/img/antes-depois-9.webp" alt="Prima e dopo, pancia di una mamma"><p><img class="emoji" src="assets/img/emoji/estrela.webp" alt=""></p></div>
+            <div class="slide"><img src="assets/img/antes-depois-1.webp" alt="Prima e dopo, pancia di una mamma" width="800" height="800" loading="lazy" decoding="async"><p>Vedi altri risultati <img class="emoji" src="assets/img/emoji/seta.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></p></div>
+            <div class="slide"><img src="assets/img/antes-depois-2.webp" alt="Prima e dopo, pancia di una mamma" width="736" height="589" loading="lazy" decoding="async"><p>Vedi altri risultati <img class="emoji" src="assets/img/emoji/seta.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></p></div>
+            <div class="slide"><img src="assets/img/antes-depois-3.webp" alt="Prima e dopo, pancia di una mamma" width="736" height="593" loading="lazy" decoding="async"><p>Vedi altri risultati <img class="emoji" src="assets/img/emoji/seta.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></p></div>
+            <div class="slide"><img src="assets/img/antes-depois-4.webp" alt="Prima e dopo, pancia di una mamma" width="600" height="451" loading="lazy" decoding="async"><p>Vedi altri risultati <img class="emoji" src="assets/img/emoji/seta.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></p></div>
+            <div class="slide"><img src="assets/img/antes-depois-5.webp" alt="Prima e dopo, pancia di una mamma" width="800" height="546" loading="lazy" decoding="async"><p>Vedi altri risultati <img class="emoji" src="assets/img/emoji/seta.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></p></div>
+            <div class="slide"><img src="assets/img/antes-depois-6.webp" alt="Prima e dopo, pancia di una mamma" width="414" height="307" loading="lazy" decoding="async"><p>Vedi altri risultati <img class="emoji" src="assets/img/emoji/seta.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></p></div>
+            <div class="slide"><img src="assets/img/antes-depois-7.webp" alt="Prima e dopo, pancia di una mamma" width="800" height="524" loading="lazy" decoding="async"><p>Vedi altri risultati <img class="emoji" src="assets/img/emoji/seta.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></p></div>
+            <div class="slide"><img src="assets/img/antes-depois-8.webp" alt="Prima e dopo, pancia di una mamma" width="800" height="614" loading="lazy" decoding="async"><p>Vedi altri risultati <img class="emoji" src="assets/img/emoji/seta.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></p></div>
+            <div class="slide"><img src="assets/img/antes-depois-9.webp" alt="Prima e dopo, pancia di una mamma" width="800" height="298" loading="lazy" decoding="async"><p><img class="emoji" src="assets/img/emoji/estrela.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></p></div>
           </div>
           <div class="dots"></div>
         </div>
@@ -170,12 +173,12 @@ src="https://www.facebook.com/tr?id=1137237012272673&ev=PageView&noscript=1"
       <div class="step-inner">
         <div>
           <div class="content intro"><h2 class="center">Ti capita qualcuno di questi segnali?</h2></div>
-          <div class="options" data-type="multi" data-icon="emoji" data-name="segnali_1">
-            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/gota.webp" alt=""></span><span class="opt-label">Piccole perdite quando tossisci, ridi o salti</span></div></button>
-            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/cama.webp" alt=""></span><span class="opt-label">Fastidio durante i rapporti</span></div></button>
-            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/dor.webp" alt=""></span><span class="opt-label">Mal di schiena</span></div></button>
-            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/bateria.webp" alt=""></span><span class="opt-label">Poca energia e stanchezza nella giornata</span></div></button>
-            <button class="opt" type="button" data-none><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/nenhum.webp" alt=""></span><span class="opt-label">Nessuno di questi</span></div></button>
+          <div class="options" data-type="multi" data-icon="emoji" data-name="segnali_1" data-lab-pergunta="segnali_1">
+            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/gota.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span class="opt-label">Piccole perdite quando tossisci, ridi o salti</span></div></button>
+            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/cama.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span class="opt-label">Fastidio durante i rapporti</span></div></button>
+            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/dor.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span class="opt-label">Mal di schiena</span></div></button>
+            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/bateria.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span class="opt-label">Poca energia e stanchezza nella giornata</span></div></button>
+            <button class="opt" type="button" data-none><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/nenhum.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span class="opt-label">Nessuno di questi</span></div></button>
           </div>
         </div>
         <div style="margin-top:10px"><button class="btn" type="button" data-next>Continua <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
@@ -186,12 +189,12 @@ src="https://www.facebook.com/tr?id=1137237012272673&ev=PageView&noscript=1"
       <div class="step-inner">
         <div>
           <div class="content intro"><h2 class="center">Sulla pancia e sulla tua giornata, che cosa noti?</h2></div>
-          <div class="options" data-type="multi" data-icon="emoji" data-name="segnali_2">
-            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/tonto.webp" alt=""></span><span class="opt-label">Senso di addome debole o poco stabile</span></div></button>
-            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/vaso.webp" alt=""></span><span class="opt-label">Stitichezza o fatica ad andare in bagno</span></div></button>
-            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/jeans.webp" alt=""></span><span class="opt-label">Pancia gonfia che si segna sui vestiti</span></div></button>
-            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/lua.webp" alt=""></span><span class="opt-label">Gonfiore che peggiora a fine giornata</span></div></button>
-            <button class="opt" type="button" data-none><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/nenhum.webp" alt=""></span><span class="opt-label">Nessuno di questi</span></div></button>
+          <div class="options" data-type="multi" data-icon="emoji" data-name="segnali_2" data-lab-pergunta="segnali_2">
+            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/tonto.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span class="opt-label">Senso di addome debole o poco stabile</span></div></button>
+            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/vaso.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span class="opt-label">Stitichezza o fatica ad andare in bagno</span></div></button>
+            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/jeans.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span class="opt-label">Pancia gonfia che si segna sui vestiti</span></div></button>
+            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/lua.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span class="opt-label">Gonfiore che peggiora a fine giornata</span></div></button>
+            <button class="opt" type="button" data-none><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/nenhum.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span class="opt-label">Nessuno di questi</span></div></button>
           </div>
         </div>
         <div style="margin-top:10px"><button class="btn" type="button" data-next>Continua <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
@@ -202,9 +205,9 @@ src="https://www.facebook.com/tr?id=1137237012272673&ev=PageView&noscript=1"
       <div class="step-inner">
         <div>
           <div class="content intro"><h2 class="center">Hai già provato a lavorare sulla pancia dopo la gravidanza?</h2></div>
-          <div class="options cols-2" data-type="single" data-name="gia_provato">
-            <button class="opt center-label" type="button"><div class="opt-body"><span class="opt-label"><img class="emoji lg" src="assets/img/emoji/check.webp" alt=""> Sì</span></div></button>
-            <button class="opt center-label" type="button"><div class="opt-body"><span class="opt-label"><img class="emoji lg" src="assets/img/emoji/proibido.webp" alt=""> No</span></div></button>
+          <div class="options cols-2" data-type="single" data-name="gia_provato" data-lab-pergunta="gia_provato">
+            <button class="opt center-label" type="button"><div class="opt-body"><span class="opt-label"><img class="emoji lg" src="assets/img/emoji/check.webp" alt="" width="96" height="96" loading="lazy" decoding="async"> Sì</span></div></button>
+            <button class="opt center-label" type="button"><div class="opt-body"><span class="opt-label"><img class="emoji lg" src="assets/img/emoji/proibido.webp" alt="" width="96" height="96" loading="lazy" decoding="async"> No</span></div></button>
           </div>
         </div>
       </div>
@@ -214,13 +217,13 @@ src="https://www.facebook.com/tr?id=1137237012272673&ev=PageView&noscript=1"
       <div class="step-inner">
         <div>
           <div class="content intro"><h2 class="center">Che cosa ha ostacolato di più il risultato, o ti ha tenuto ferma?</h2></div>
-          <div class="options" data-type="multi" data-icon="emoji" data-name="ostacoli">
-            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/relogio.webp" alt=""></span><span class="opt-label">Il tempo: giornate troppo piene</span></div></button>
-            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/sono.webp" alt=""></span><span class="opt-label">La stanchezza: non mi resta energia</span></div></button>
-            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/pensando.webp" alt=""></span><span class="opt-label">Non sapere che cosa è sicuro sul corpo di una mamma (paura di peggiorare)</span></div></button>
-            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/biscoito.webp" alt=""></span><span class="opt-label">Ansia, fame nervosa, spiluccare</span></div></button>
-            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/triste.webp" alt=""></span><span class="opt-label">Poco sostegno: ho mollato</span></div></button>
-            <button class="opt" type="button" data-none><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/nenhum.webp" alt=""></span><span class="opt-label">Nessuno di questi</span></div></button>
+          <div class="options" data-type="multi" data-icon="emoji" data-name="ostacoli" data-lab-pergunta="ostacoli">
+            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/relogio.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span class="opt-label">Il tempo: giornate troppo piene</span></div></button>
+            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/sono.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span class="opt-label">La stanchezza: non mi resta energia</span></div></button>
+            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/pensando.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span class="opt-label">Non sapere che cosa è sicuro sul corpo di una mamma (paura di peggiorare)</span></div></button>
+            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/biscoito.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span class="opt-label">Ansia, fame nervosa, spiluccare</span></div></button>
+            <button class="opt" type="button"><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/triste.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span class="opt-label">Poco sostegno: ho mollato</span></div></button>
+            <button class="opt" type="button" data-none><div class="opt-body"><span class="opt-emoji"><img src="assets/img/emoji/nenhum.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span><span class="opt-label">Nessuno di questi</span></div></button>
           </div>
         </div>
         <div style="margin-top:10px"><button class="btn" type="button" data-next>Continua <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
@@ -243,20 +246,20 @@ src="https://www.facebook.com/tr?id=1137237012272673&ev=PageView&noscript=1"
 
     <section class="step long" data-step="13" data-name="Riepilogo">
       <div class="step-inner">
-        <div class="alert danger"><p class="center"><img class="emoji" src="assets/img/emoji/alerta.webp" alt=""> <strong>PROBLEMA TROVATO</strong> <img class="emoji" src="assets/img/emoji/alerta.webp" alt=""></p></div>
-        <div class="img" style="margin-top:6px"><img src="assets/img/diagnostico.jpg" alt="Cambiamenti che la gravidanza può lasciare sul corpo"></div>
+        <div class="alert danger"><p class="center"><img class="emoji" src="assets/img/emoji/alerta.webp" alt="" width="96" height="96" loading="lazy" decoding="async"> <strong>PROBLEMA TROVATO</strong> <img class="emoji" src="assets/img/emoji/alerta.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></p></div>
+        <div class="img" style="margin-top:6px"><img src="assets/img/diagnostico.webp" alt="Cambiamenti che la gravidanza può lasciare sul corpo" width="400" height="454" loading="lazy" decoding="async"></div>
         <div class="content" style="margin-top:14px">
           <h2>LA DIFFICOLTÀ A SGONFIARE LA PANCIA</h2>
           <p>Quello che hai raccontato nel test va spesso insieme a cambiamenti che la gravidanza lascia sul corpo, e che non spariscono da soli.</p>
         </div>
         <div class="alert warning" style="margin:12px 0">
-          <p><img class="emoji" src="assets/img/emoji/check.webp" alt=""> Addome che resta morbido, anche quando il peso cambia</p>
-          <p><img class="emoji" src="assets/img/emoji/check.webp" alt=""> Senso di poca tenuta al centro della pancia</p>
-          <p><img class="emoji" src="assets/img/emoji/check.webp" alt=""> Postura che si è adattata alla gravidanza</p>
-          <p><img class="emoji" src="assets/img/emoji/check.webp" alt=""> Gonfiore che si concentra sulla pancia</p>
+          <p><img class="emoji" src="assets/img/emoji/check.webp" alt="" width="96" height="96" loading="lazy" decoding="async"> Addome che resta morbido, anche quando il peso cambia</p>
+          <p><img class="emoji" src="assets/img/emoji/check.webp" alt="" width="96" height="96" loading="lazy" decoding="async"> Senso di poca tenuta al centro della pancia</p>
+          <p><img class="emoji" src="assets/img/emoji/check.webp" alt="" width="96" height="96" loading="lazy" decoding="async"> Postura che si è adattata alla gravidanza</p>
+          <p><img class="emoji" src="assets/img/emoji/check.webp" alt="" width="96" height="96" loading="lazy" decoding="async"> Gonfiore che si concentra sulla pancia</p>
         </div>
         <div class="content" style="margin-top:12px"><p>Questi cambiamenti non si sistemano da soli: è come se il corpo <strong>avesse tenuto l’abitudine della gravidanza</strong>, anche anni dopo la nascita dei figli.</p></div>
-        <div class="content" style="margin:26px 0 12px"><p class="center"><strong style="color:#e11d48">MA STAI TRANQUILLA: SI PUÒ LAVORARCI</strong> <img class="emoji lg" src="assets/img/emoji/dedo-baixo.webp" alt=""></p></div>
+        <div class="content" style="margin:26px 0 12px"><p class="center"><strong style="color:#e11d48">MA STAI TRANQUILLA: SI PUÒ LAVORARCI</strong> <img class="emoji lg" src="assets/img/emoji/dedo-baixo.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></p></div>
         <div><button class="btn" type="button" data-next>VEDI LA MIA SOLUZIONE <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
       </div>
     </section>
