@@ -120,6 +120,27 @@ var PRICE_NOW = "24,90";
     return 0;
   }
 
+  var TELAS_LAB = {
+    1: ["tempo_parto", "Início"],
+    2: ["tipo_pancia", "Tipo de barriga"],
+    3: ["rilassamento", "Relaxamento da pele"],
+    4: ["profilo", "Perfil"],
+    8: ["segnali", "Sinais"],
+    11: ["ostacoli", "Obstáculos"],
+    12: ["analisi", "Análise"],
+    13: ["riepilogo", "Resumo"],
+    15: ["proposta", "Proposta"]
+  };
+
+  function informarTela(step) {
+    var info = TELAS_LAB[stepId(step)];
+    if (!info) return;
+    try {
+      if (typeof window.labTela === "function") window.labTela(info[0], info[1], current + 1);
+      else (window.__labTelas = window.__labTelas || []).push([info[0], info[1], current + 1]);
+    } catch (e) {}
+  }
+
   function emitStep(step) {
     var detail = {
       stepId: stepId(step),
@@ -127,6 +148,7 @@ var PRICE_NOW = "24,90";
       index: current + 1,
       total: steps.length
     };
+    informarTela(step);
     document.dispatchEvent(new CustomEvent("sfida:step", { detail: detail }));
     if (typeof window.sfidaOnStep === "function") {
       try { window.sfidaOnStep(detail); } catch (e) {}
