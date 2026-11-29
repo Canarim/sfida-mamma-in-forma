@@ -356,6 +356,9 @@ var PRICE_NOW = "24,90";
         end.innerHTML = CHECK;
         body.appendChild(end);
       }
+      if (!opt.getAttribute("data-lab-resposta")) {
+        opt.setAttribute("data-lab-resposta", labelOf(opt));
+      }
       opt.addEventListener("click", function () {
         tap();
         if (type === "single") {
